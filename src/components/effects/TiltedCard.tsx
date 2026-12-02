@@ -2,7 +2,7 @@
 // <img> as the tilted surface; this site's project cards are a browser-chrome
 // mockup wrapping an image (or an NDA placeholder), so this version tilts
 // arbitrary children instead.
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { motion, useMotionValue, useSpring } from 'motion/react';
 
 const springValues = { damping: 30, stiffness: 100, mass: 2 };
@@ -18,10 +18,10 @@ export default function TiltedCard({ children, rotateAmplitude = 8, scaleOnHover
   const rotateX = useSpring(useMotionValue(0), springValues);
   const rotateY = useSpring(useMotionValue(0), springValues);
   const scale = useSpring(1, springValues);
-  const [enabled] = useState(() => typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+  const hovering = useRef(false);
 
   function handleMouse(e: React.MouseEvent<HTMLDivElement>) {
-    if (!ref.current) return;
+    if (!ref.current || !hovering.current) return;
     const rect = ref.current.getBoundingClientRect();
     const offsetX = e.clientX - rect.left - rect.width / 2;
     const offsetY = e.clientY - rect.top - rect.height / 2;
@@ -30,16 +30,16 @@ export default function TiltedCard({ children, rotateAmplitude = 8, scaleOnHover
   }
 
   function handleMouseEnter() {
-    scale.set(scaleOnHover);
+    hovering.current = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (hovering.current) scale.set(scaleOnHover);
   }
 
   function handleMouseLeave() {
+    hovering.current = false;
     scale.set(1);
     rotateX.set(0);
     rotateY.set(0);
   }
-
-  if (!enabled) return <div className="w-full h-full">{children}</div>;
 
   return (
     <div

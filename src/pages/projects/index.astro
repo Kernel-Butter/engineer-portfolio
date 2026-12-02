@@ -1,298 +1,248 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import RippleGrid from '../../components/effects/RippleGrid';
+import ProjectPreview from '../../components/ProjectPreview.astro';
+import TiltedCard from '../../components/effects/TiltedCard';
 import global from '../../content/global/index.js';
 const projectModules = import.meta.glob('../../content/projects/*.json', { eager: true });
-const pageSections = Object.values(projectModules)
-  .map(module => module.default)
+const pageSections = Object.entries(projectModules)
+  .map(([path, module]) => ({ ...module.default, path }))
   .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
 const header = pageSections.find(entry => entry.section?.type === 'header')?.section ?? {};
-const PROJECTS = pageSections
+const featuredPaths = new Set(['twb-catering.json', 'septiembre-arquitectura.json']);
+const projects = pageSections
   .filter(entry => entry.section?.type === 'project' && entry.section.visible !== false)
-  .map(entry => entry.section);
+  .map(({ path, section }) => ({ ...section, featuredHere: featuredPaths.has(path.split('/').at(-1) ?? '') }));
+const featuredProjects = projects.filter(project => project.featuredHere);
+const showcaseProjects = projects.filter(project => !project.featuredHere);
 ---
 
 <BaseLayout title={`Projects — ${global.identity?.fullName || global.header?.brandLabel}`}>
 
-  <!-- Header -->
-  <div class="px-margin-mobile md:px-margin-desktop pt-32 pb-16 max-w-container-max mx-auto">
-    <a href="/#projects" class="font-code-snippet text-code-snippet text-secondary hover:text-primary transition-colors inline-flex items-center gap-2 mb-8">
-      <span class="material-symbols-outlined text-sm">arrow_back</span> BACK TO PORTFOLIO
-    </a>
-    <div class="flex items-center gap-3 mb-4">
-      <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
-      <span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">{header.sectionLabel}</span>
+  <header class="projects-hero relative isolate overflow-hidden">
+    <div class="projects-hero-motion pointer-events-none absolute inset-0" aria-hidden="true">
+      <RippleGrid
+        client:load
+        color="#a29aff"
+        cellSize={36}
+        lineWidth={1.2}
+        glow={1.1}
+        rippleStrength={1.25}
+        autoRipple="center"
+        rippleInterval={5}
+        tilt={0}
+        dpr={1}
+        fade={0.12}
+        intro={false}
+      />
     </div>
-    <h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4">
-      {header.sectionTitle}
-    </h1>
-    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
-      {PROJECTS.length} projects - {header.sectionSubtitle}
-    </p>
-  </div>
-
-  <!-- SVG goo filter - blurs the indicator + dots then boosts contrast, so
-       overlapping circles visually merge into one liquid blob instead of
-       just crossing over each other. Classic "gooey nav" technique. -->
-  <svg width="0" height="0" style="position:absolute">
-    <defs>
-      <filter id="rail-goo">
-        <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
-        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo" />
-        <feBlend in="SourceGraphic" in2="goo" />
-      </filter>
-    </defs>
-  </svg>
-
-  <!-- Jump-to rail -->
-  <nav id="reel-rail" class="hidden lg:flex fixed right-6 top-1/2 -translate-y-1/2 z-40">
-    <div class="relative flex flex-col items-center gap-4">
-
-      <!-- Goo layer: purely visual - the indicator + dots that actually
-           render and merge. Positioned to exactly overlap the buttons
-           below via identical flex/gap layout. -->
-      <div class="rail-goo absolute inset-0 flex flex-col items-center gap-4 pointer-events-none" style="filter:url(#rail-goo)" aria-hidden="true">
-        <span id="rail-indicator" class="absolute left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-primary" style="box-shadow:0 0 10px 2px rgba(192,193,255,0.9)"></span>
-        {PROJECTS.map((_, i) => (
-          <span class="dot block w-2 h-2 rounded-full bg-white/40" data-dot-index={i}></span>
-        ))}
-      </div>
-
-      <!-- Interactive layer: transparent hit targets + hover labels, same size/gap as the dots above -->
-      {PROJECTS.map((p, i) => (
-        <button
-          class="rail-dot group relative w-2 h-2"
-          data-target={`reel-${i}`}
-          aria-label={`Jump to ${p.name}`}
-        >
-          <span class="rail-label absolute right-6 top-1/2 -translate-y-1/2 whitespace-nowrap font-code-snippet text-code-snippet text-white/70 bg-black/70 px-2 py-1 rounded opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all pointer-events-none">
-            {p.name}
-          </span>
-        </button>
-      ))}
+    <div class="relative px-margin-mobile md:px-margin-desktop pt-32 pb-16 max-w-container-max mx-auto">
+      <a href="/#projects" data-button-hover class="relative overflow-hidden rounded-lg border border-primary/25 bg-primary/10 px-4 py-2 text-sm font-medium text-on-surface hover:border-primary/70 transition-colors inline-flex items-center gap-2 mb-8">
+        <span data-button-shimmer aria-hidden="true" class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent"></span>
+        <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_back</span> Back to portfolio
+      </a>
+      <h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4">
+        {header.sectionTitle}
+      </h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+        {header.sectionSubtitle}
+      </p>
     </div>
-  </nav>
+  </header>
 
-  <!-- Immersive project reels -->
-  <div class="proj-reel">
-    {PROJECTS.map((p, i) => (
-      <a
-        id={`reel-${i}`}
-        href={p.href ?? undefined}
-        target={p.href ? '_blank' : undefined}
-        rel={p.href ? 'noopener noreferrer' : undefined}
-        class={`reel-item group relative flex items-end min-h-[85vh] w-full overflow-hidden border-t border-outline-variant/10 ${p.href ? 'cursor-pointer' : 'cursor-default'}`}
-      >
-        <!-- Wipe-reveal clip lives on the wrapper; the image inside gets its
-             own independent parallax transform - keeping the two animated
-             properties on separate elements avoids fighting compositing
-             work on a single node, which was contributing to the janky feel. -->
-        <div class="reel-image-wrap absolute inset-0 w-full h-full overflow-hidden">
-          {p.image ? (
-            <img
-              src={p.image}
-              alt={p.imageAlt || `${p.name} screenshot`}
-              loading="lazy"
-              class="reel-img absolute inset-0 w-full h-[120%] -top-[10%] object-cover object-top"
-            />
-          ) : (
-            <div class="absolute inset-0 w-full h-full flex items-center justify-center bg-surface-container">
-              <span class="material-symbols-outlined text-8xl text-outline-variant/30">lock</span>
+  <div class="mx-auto max-w-container-max px-margin-mobile pb-24 md:px-margin-desktop">
+    <section class="grid gap-8 md:grid-cols-2 lg:gap-10" aria-label="Featured projects">
+      {featuredProjects.map(project => (
+        <article class="rounded-2xl border border-white/10 bg-surface-container-lowest">
+          <TiltedCard client:visible rotateAmplitude={5} scaleOnHover={1.015}>
+            <div class="overflow-hidden rounded-2xl border border-white/10">
+              <ProjectPreview {...project} />
             </div>
-          )}
-        </div>
-
-        <!-- Gradient scrim for legibility -->
-        <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/20 group-hover:from-black/95 transition-colors duration-500"></div>
-
-        <!-- Counter -->
-        <div class="absolute top-8 right-8 font-code-snippet text-code-snippet text-white/50">
-          {String(i + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}
-        </div>
-
-        <!-- Content -->
-        <div class="reel-content relative z-10 w-full px-margin-mobile md:px-margin-desktop pb-12 md:pb-16">
-          <div class="reel-panel max-w-2xl border-l-2 border-primary/40 pl-6 py-2 bg-surface-container/20 backdrop-blur-sm">
-            <div class="reel-fade flex items-center gap-3 mb-3 font-code-snippet text-code-snippet text-secondary uppercase tracking-widest text-sm">
-              <span>{p.category}</span>
-              <span class="text-white/30">·</span>
-              <span class="text-white/60">{p.client}</span>
-            </div>
-            <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-white mb-4 group-hover:text-primary transition-colors overflow-hidden">
-              {p.name.split(' ').map(word => (
-                <span class="word-mask inline-block overflow-hidden align-top">
-                  <span class="word-inner inline-block">{word}&nbsp;</span>
-                </span>
-              ))}
-            </h2>
-            <p class="reel-fade font-body-lg text-body-lg text-white/85 mb-6">{p.description}</p>
-
-            <div class="reel-fade flex flex-wrap gap-2 mb-6">
-              {(p.tech ?? []).map(t => (
-                <span class="px-3 py-1 rounded font-label-sm text-label-sm bg-white/10 text-white/90 border border-white/15">{t}</span>
-              ))}
-            </div>
-
-            {p.href ? (
-              <span class="reel-fade font-code-snippet text-code-snippet text-primary flex items-center gap-2 w-fit group-hover:gap-3 transition-all">
-                View live site <span class="material-symbols-outlined text-sm">arrow_forward</span>
-              </span>
-            ) : (
-              <span class="reel-fade font-code-snippet text-code-snippet text-outline">Internal tool - NDA, no public link</span>
+          </TiltedCard>
+          <div class="p-6 md:p-8">
+            <p class="mb-2 text-sm text-secondary">{project.category}</p>
+            <h2 class="mb-3 font-headline-md text-headline-md text-on-surface">{project.name}</h2>
+            <p class="mb-5 text-on-surface-variant">{project.description}</p>
+            {!!project.tech?.length && (
+              <ul class="mb-5 flex flex-wrap gap-2" aria-label="Technologies">
+                {project.tech.map(tech => (
+                  <li class="rounded border border-white/10 px-2 py-1 text-xs text-on-surface-variant">{tech}</li>
+                ))}
+              </ul>
+            )}
+            {project.href && (
+              <a href={project.href} target="_blank" rel="noopener noreferrer" class="project-link">
+                View live site <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_outward</span>
+              </a>
             )}
           </div>
-        </div>
-      </a>
-    ))}
-  </div>
+        </article>
+      ))}
+    </section>
 
+    {showcaseProjects.length > 0 && (
+      <section data-project-showcase class="mt-20 border-t border-white/10 pt-10 lg:mt-28 lg:pt-14" aria-labelledby="project-showcase-title">
+        <h2 id="project-showcase-title" class="mb-10 font-headline-md text-headline-md text-on-surface">More projects</h2>
+        <div class="grid items-start gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+          <div class="sticky top-28 hidden lg:block" aria-hidden="true">
+            <TiltedCard client:visible rotateAmplitude={4} scaleOnHover={1.012}>
+              <div class="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-surface-container shadow-2xl">
+                {showcaseProjects.map((project, index) => (
+                  <div class="showcase-frame absolute inset-0" data-project-frame data-active={index === 0 ? '' : undefined}>
+                    <ProjectPreview {...project} />
+                  </div>
+                ))}
+              </div>
+            </TiltedCard>
+          </div>
+
+          <div class="min-w-0 divide-y divide-white/10">
+            {showcaseProjects.map(project => (
+              <article data-project-row class="showcase-row py-7 lg:flex lg:min-h-72 lg:flex-col lg:justify-center lg:pl-6">
+                <div class="mb-5 overflow-hidden rounded-xl border border-white/10 lg:hidden">
+                  <ProjectPreview {...project} />
+                </div>
+                <p class="mb-2 text-sm text-secondary">{project.category}</p>
+                <h3 class="mb-3 font-headline-md text-headline-md text-on-surface">{project.name}</h3>
+                <p class="mb-4 text-on-surface-variant">{project.description}</p>
+                {!!project.tech?.length && (
+                  <ul class="mb-4 flex flex-wrap gap-2" aria-label="Technologies">
+                    {project.tech.map(tech => (
+                      <li class="rounded border border-white/10 px-2 py-1 text-xs text-on-surface-variant">{tech}</li>
+                    ))}
+                  </ul>
+                )}
+                {project.href ? (
+                  <a href={project.href} target="_blank" rel="noopener noreferrer" class="project-link self-start">
+                    View live site <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_outward</span>
+                  </a>
+                ) : <p class="text-sm text-outline">Private project</p>}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+  </div>
 </BaseLayout>
 
 <style>
-  /* Starting (pre-animation) states - GSAP takes over from here on reveal */
-  .reel-item .reel-image-wrap {
-    clip-path: inset(0 100% 0 0);
+  .projects-hero {
+    background:
+      radial-gradient(ellipse at 80% 12%, rgb(128 111 255 / 36%), transparent 57%),
+      radial-gradient(ellipse at 98% 45%, rgb(76 55 168 / 32%), transparent 55%);
   }
-  .reel-item .word-inner {
-    transform: translateY(110%);
+
+  .projects-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgb(162 154 255 / 14%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(162 154 255 / 14%) 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: radial-gradient(ellipse at 88% 28%, black, transparent 60%);
+    pointer-events: none;
   }
-  .reel-item .reel-fade {
+
+  .projects-hero:has(:global(canvas[data-grid-ready]))::before {
+    display: none;
+  }
+
+  .projects-hero-motion {
+    mask-image: linear-gradient(to bottom, black 60%, transparent);
+  }
+
+  .projects-hero-motion::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(10 10 18 / 75%), transparent 80%);
+  }
+
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--color-primary, #c0c1ff);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .project-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .showcase-frame {
     opacity: 0;
-    transform: translateY(16px);
+    transition: opacity 320ms ease;
   }
 
-  .reel-panel {
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  .showcase-frame[data-active] {
+    opacity: 1;
   }
 
-  #reel-rail .dot.active {
-    background: rgba(255, 255, 255, 0.9);
+  @media (min-width: 1024px) {
+    .showcase-row {
+      border-inline-start: 2px solid transparent;
+    }
+
+    .showcase-row[data-active] {
+      border-inline-start-color: #c0c1ff;
+    }
   }
 </style>
 
 <script>
-  import { gsap } from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { magneticButton, shimmerHover } from '../../scripts/animations.js';
 
-  // astro:page-load (not top-level) - Astro's client-side nav only executes
-  // this module once ever; without re-binding here, returning to this page
-  // leaves the fresh DOM's reel items, rail dots, and click handlers all
-  // permanently unbound (observers/listeners still reference the previous
-  // visit's now-detached elements).
+  let cleanup: AbortController | undefined;
+  document.addEventListener('astro:before-swap', () => cleanup?.abort());
+
   document.addEventListener('astro:page-load', () => {
-  const items = document.querySelectorAll<HTMLElement>('.reel-item');
+    const heroLink = document.querySelector<HTMLElement>('.projects-hero [data-button-hover]');
+    const shimmer = heroLink?.querySelector<HTMLElement>('[data-button-shimmer]');
+    if (heroLink && shimmer && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      shimmerHover(heroLink, shimmer);
+      magneticButton(heroLink, { strength: 0.12 });
+    }
 
-  // Text reveal (word stagger + fade) - one-shot, triggered by
-  // IntersectionObserver rather than ScrollTrigger's position-calculated
-  // start/end. On a page this tall (14 stacked full-height sections), a
-  // single stale position calc for one item can cascade - IntersectionObserver
-  // is browser-native and self-correcting, so a failed trigger can't leave a
-  // section permanently stuck at its hidden starting state.
-  const revealIO = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const item  = entry.target as HTMLElement;
-        const words = item.querySelectorAll<HTMLElement>('.word-inner');
-        const fades = item.querySelectorAll<HTMLElement>('.reel-fade');
+    const showcase = document.querySelector('[data-project-showcase]');
+    if (!showcase) return;
 
-        const tl = gsap.timeline();
-        if (words.length) tl.to(words, { y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06 }, 0);
-        if (fades.length) tl.to(fades, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out', stagger: 0.06 }, 0.25);
+    const rows = [...showcase.querySelectorAll<HTMLElement>('[data-project-row]')];
+    const frames = [...showcase.querySelectorAll<HTMLElement>('[data-project-frame]')];
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    cleanup = new AbortController();
+    const { signal } = cleanup;
+    let activeIndex = -1;
+    let frame = 0;
 
-        revealIO.unobserve(item);
-      });
-    },
-    { threshold: 0.15 }
-  );
-  items.forEach(item => revealIO.observe(item));
+    function updatePreview() {
+      frame = 0;
+      if (!desktop.matches) return;
+      const readingLine = window.innerHeight * 0.55;
+      const index = rows.findIndex(row => row.getBoundingClientRect().bottom >= readingLine);
+      const nextIndex = index < 0 ? rows.length - 1 : index;
+      if (nextIndex === activeIndex) return;
 
-  // Image wipe - auto-plays forward when the section enters scrolling down,
-  // auto-reverses if you scroll back up past it (toggleActions, not scrub -
-  // scrub would let the wipe get stuck half-open if you stop scrolling
-  // mid-transition, which reads as broken rather than intentional).
-  // Alternates direction per project: even ones wipe open left-to-right,
-  // odd ones right-to-left.
-  items.forEach((item, i) => {
-    const wrap = item.querySelector<HTMLElement>('.reel-image-wrap');
-    if (!wrap) return;
-    const fromClip = i % 2 === 0 ? 'inset(0 100% 0 0)' : 'inset(0 0% 0 100%)';
-    gsap.fromTo(
-      wrap,
-      { clipPath: fromClip },
-      {
-        clipPath: 'inset(0 0% 0 0%)',
-        duration: 1.1,
-        ease: 'expo.out',
-        scrollTrigger: { trigger: item, start: 'top 65%', toggleActions: 'play none none reverse' },
-      }
-    );
-  });
+      rows[activeIndex]?.removeAttribute('data-active');
+      frames[activeIndex]?.removeAttribute('data-active');
+      if (activeIndex < 0) frames[0]?.removeAttribute('data-active');
+      rows[nextIndex]?.setAttribute('data-active', '');
+      frames[nextIndex]?.setAttribute('data-active', '');
+      activeIndex = nextIndex;
+    }
 
-  // Continuous parallax while each image is on screen. A small numeric scrub
-  // (instead of `scrub: true`) adds a touch of its own lag so the image
-  // doesn't snap frame-to-frame against Lenis's already-smoothed scroll
-  // position - two unsmoothed layers fighting each other is what read as
-  // "slippery"/glitchy before.
-  items.forEach(item => {
-    const img = item.querySelector<HTMLElement>('.reel-img');
-    if (!img) return;
-    gsap.fromTo(
-      img,
-      { yPercent: -6 },
-      {
-        yPercent: 6,
-        ease: 'none',
-        scrollTrigger: { trigger: item, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
-      }
-    );
-  });
+    function schedulePreview() {
+      if (!frame && desktop.matches) frame = requestAnimationFrame(updatePreview);
+    }
 
-  // Jump-to rail: fluid indicator slides from dot to dot via GSAP, merging
-  // into whichever dot it passes near thanks to the goo filter - as the
-  // active project changes, instead of each dot instantly snapping state.
-  const rail       = document.getElementById('reel-rail');
-  const buttons    = document.querySelectorAll<HTMLElement>('#reel-rail .rail-dot');
-  const visualDots = document.querySelectorAll<HTMLElement>('#reel-rail .rail-goo .dot');
-  const indicator  = document.getElementById('rail-indicator');
-
-  function moveIndicatorTo(index: number, instant = false) {
-    if (!indicator || !rail) return;
-    const railDot = visualDots[index];
-    if (!railDot) return;
-    // Measure against the rail's own box via getBoundingClientRect rather
-    // than offsetTop, since the goo layer and buttons are separate stacked
-    // elements, not nested - no shared offsetParent to rely on.
-    const railRect = rail.getBoundingClientRect();
-    const dotRect  = railDot.getBoundingClientRect();
-    const top = dotRect.top - railRect.top + dotRect.height / 2 - indicator.offsetHeight / 2;
-    if (instant) gsap.set(indicator, { top });
-    else gsap.to(indicator, { top, duration: 0.6, ease: 'power3.out' });
-  }
-
-  const activeIO = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        const index = Array.from(buttons).findIndex(b => b.dataset.target === entry.target.id);
-        if (index === -1 || !entry.isIntersecting) return;
-        visualDots.forEach((d, i) => d.classList.toggle('active', i === index));
-        moveIndicatorTo(index);
-      });
-    },
-    { threshold: 0.5 }
-  );
-  items.forEach(item => activeIO.observe(item));
-
-  // Place the indicator on the first dot immediately, no slide-in from nowhere
-  moveIndicatorTo(0, true);
-
-  buttons.forEach(dot => {
-    dot.addEventListener('click', () => {
-      const target = document.getElementById(dot.dataset.target ?? '');
-      if (!target) return;
-      const lenis = (window as any).__lenis;
-      if (lenis?.scrollTo) lenis.scrollTo(target, { offset: 0 });
-      else target.scrollIntoView({ behavior: 'smooth' });
-    });
-  });
+    window.addEventListener('scroll', schedulePreview, { passive: true, signal });
+    window.addEventListener('resize', schedulePreview, { passive: true, signal });
+    signal.addEventListener('abort', () => cancelAnimationFrame(frame), { once: true });
+    schedulePreview();
   });
 </script>

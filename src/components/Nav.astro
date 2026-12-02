@@ -11,10 +11,16 @@ const header = global.header ?? {};
 const visibleSections = new Set((pageLayout.sections ?? []).filter(item => item.visible).map(item => item.section));
 const navItems = (header.navigation ?? [])
   .filter(item => item.visible !== false && visibleSections.has(item.section) && sectionHashes[item.section])
-  .map(item => ({ ...item, href: `/${sectionHashes[item.section]}` }));
+  .map(item => ({
+    ...item,
+    href: item.section === 'projects' && Astro.url.pathname !== '/'
+      ? '/projects'
+      : `/${sectionHashes[item.section]}`,
+  }));
 const showHire = visibleSections.has('contact') && header.hireLabel;
+const showLab = import.meta.env.DEV && header.showExperimentsLink;
 ---
-<nav x-data="{ open: false }"
+<nav id="site-navigation" x-data="{ open: false }"
      class="sticky top-0 z-50 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(192,193,255,0.05)] bg-surface-dim/60">
   <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 w-full max-w-container-max mx-auto">
 
@@ -23,9 +29,9 @@ const showHire = visibleSections.has('contact') && header.hireLabel;
       {header.brandLabel}
     </a>
 
-    <div class="hidden md:flex items-center gap-8">
+    <div class="hidden md:flex items-center gap-3 lg:gap-5">
       {navItems.map(item => <a href={item.href} class="text-on-surface-variant font-code-snippet text-code-snippet hover:text-secondary transition-colors duration-300">{item.label}</a>)}
-      {header.showExperimentsLink && <a href="/experiments" class="font-code-snippet text-code-snippet text-tertiary/70 hover:text-tertiary transition-colors duration-300 border border-tertiary/20 px-2 py-0.5 rounded text-[11px] uppercase tracking-widest">{header.experimentsLabel}</a>}
+      {showLab && <a href="/experiments" class="font-code-snippet text-code-snippet text-tertiary/70 hover:text-tertiary transition-colors duration-300 border border-tertiary/20 px-2 py-0.5 rounded text-[11px] uppercase tracking-widest">{header.experimentsLabel}</a>}
     </div>
 
     <div class="flex items-center gap-4">
@@ -40,12 +46,14 @@ const showHire = visibleSections.has('contact') && header.hireLabel;
   <div id="mobile-navigation" x-show="open" x-transition
        class="md:hidden border-t border-white/10 bg-surface-dim/95 px-margin-mobile py-4 flex flex-col gap-4">
     {navItems.map(item => <a href={item.href} @click="open=false" class="text-on-surface-variant font-code-snippet text-code-snippet hover:text-secondary transition-colors">{item.label}</a>)}
-    {header.showExperimentsLink && <a href="/experiments" @click="open=false" class="text-tertiary/70 font-code-snippet text-code-snippet hover:text-tertiary transition-colors self-start border border-tertiary/20 px-2 py-0.5 rounded text-[11px] uppercase tracking-widest">{header.experimentsLabel}</a>}
+    {showLab && <a href="/experiments" @click="open=false" class="text-tertiary/70 font-code-snippet text-code-snippet hover:text-tertiary transition-colors self-start border border-tertiary/20 px-2 py-0.5 rounded text-[11px] uppercase tracking-widest">{header.experimentsLabel}</a>}
   </div>
 </nav>
 
 <script>
   import { scrambleText } from '../scripts/animations.js';
+
+  const animatedLinks = new WeakSet<HTMLAnchorElement>();
 
   // astro:page-load (not top-level) - Nav lives inside #main-content, which
   // Astro's client-side nav fully replaces on every navigation, but this
@@ -54,8 +62,16 @@ const showHire = visibleSections.has('contact') && header.hireLabel;
   // clicks just fall through to the browser's native instant hash-jump
   // instead of Lenis's smooth eased scroll.
   document.addEventListener('astro:page-load', () => {
-    const hireBtn = document.getElementById('nav-hire');
-    if (hireBtn) scrambleText(hireBtn);
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      document.querySelectorAll<HTMLAnchorElement>('#site-navigation a:not(.glitch-text)').forEach(link => {
+        if (animatedLinks.has(link)) return;
+        const label = link.textContent?.trim();
+        if (!label) return;
+        link.setAttribute('aria-label', label);
+        scrambleText(link, { pool: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789' });
+        animatedLinks.add(link);
+      });
+    }
 
     // Nav section links are "/#id" so they work as real navigation from any
     // page (not just the homepage). Only intercept for a smooth in-page

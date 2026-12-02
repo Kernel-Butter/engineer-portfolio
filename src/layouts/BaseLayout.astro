@@ -82,14 +82,9 @@ const socialImageURL = seo.socialImage && seo.siteUrl ? new URL(seo.socialImage,
   <SmoothScroll />
   <FontSwitcher />
 
-  <!-- Page transition overlay - fade to black + terminal blink -->
+  <!-- Page transition overlay -->
   <div id="pt-overlay" transition:persist aria-hidden="true"
-       style="position:fixed;inset:0;z-index:500;pointer-events:none;visibility:hidden;background:#03030a;display:flex;align-items:center;justify-content:center;">
-    <div style="display:flex;flex-direction:column;gap:10px;">
-      <span id="pt-line1" style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.10em;color:rgba(192,193,255,.85);opacity:0;white-space:nowrap;">NAVIGATING...</span>
-      <span id="pt-line2" style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.10em;color:rgba(78,222,163,.9);opacity:0;white-space:nowrap;">DONE ✓</span>
-    </div>
-  </div>
+       style="position:fixed;inset:0;z-index:500;pointer-events:none;visibility:hidden;background:#03030a;"></div>
 
   <div id="main-content">
     <Nav />
@@ -125,6 +120,7 @@ const socialImageURL = seo.socialImage && seo.siteUrl ? new URL(seo.socialImage,
     let _active     = false;
     let _inDone     = false;
     let _pendingOut: (() => void) | null = null;
+    let pageReveal: ReturnType<typeof gsap.timeline> | undefined;
 
     function markInDone() {
       _inDone = true;
@@ -152,7 +148,7 @@ const socialImageURL = seo.socialImage && seo.siteUrl ? new URL(seo.socialImage,
       requestAnimationFrame(() => ScrollTrigger.refresh());
     });
 
-    /* PHASE 1 - fade to black + "NAVIGATING" line */
+    /* Fade to black while the next page loads. */
     document.addEventListener('astro:before-preparation', () => {
       /* Skip if the preloader hasn't completed its first run yet - avoids a black
          flash over the preloader if Astro fires this event during initialisation. */
@@ -164,23 +160,18 @@ const socialImageURL = seo.socialImage && seo.siteUrl ? new URL(seo.socialImage,
       _pendingOut = null;
 
       const overlay = document.getElementById('pt-overlay')!;
-      const line1   = document.getElementById('pt-line1')!;
-      const line2   = document.getElementById('pt-line2')!;
-
-      gsap.set([line1, line2], { opacity: 0 });
+      pageReveal?.kill();
+      gsap.killTweensOf(overlay);
       gsap.set(overlay, { opacity: 0, visibility: 'visible' });
 
-      gsap.timeline({ onComplete: markInDone })
-        .to(overlay, { opacity: 1, duration: 0.22, ease: 'power2.in' })
-        .to(line1,   { opacity: 1, duration: 0.12, ease: 'none' }, '+=0.04')
-        .to({},      { duration: 0.18 });
+      gsap.to(overlay, { opacity: 1, duration: 0.22, ease: 'power2.in', onComplete: markInDone });
     });
 
-    /* PHASE 2 - "DONE" line + fade out overlay, slide new page up */
+    /* Reveal the incoming page with a short blur-to-sharp fade. */
     document.addEventListener('astro:page-load', () => {
       const main    = document.getElementById('main-content');
+      const content = document.getElementById('page-content');
       const overlay = document.getElementById('pt-overlay')!;
-      const line2   = document.getElementById('pt-line2')!;
 
       if (!_active) {
         // Full page load - preloader's onComplete handles reveal and portfolio:ready.
@@ -194,7 +185,7 @@ const socialImageURL = seo.socialImage && seo.siteUrl ? new URL(seo.socialImage,
       if (main) gsap.set(main, { visibility: 'visible', opacity: 1 });
 
       function runOut() {
-        const tl = gsap.timeline({
+        const tl = pageReveal = gsap.timeline({
           onComplete() {
             _active = false;
             gsap.set(overlay, { visibility: 'hidden' });
@@ -203,17 +194,17 @@ const socialImageURL = seo.socialImage && seo.siteUrl ? new URL(seo.socialImage,
           }
         });
 
-        tl.to(line2,   { opacity: 1, duration: 0.12, ease: 'none' })
-          .to({},      { duration: 0.28 })
-          .to(overlay, { opacity: 0, duration: 0.30, ease: 'power2.out' });
+        tl.to(overlay, { opacity: 0, duration: 0.28, ease: 'power2.out' });
 
-        /* fromTo only sets y:32 at tween-start - overlay is still opaque then.
-           clearProps strips the inline transform once settled - otherwise it
-           lingers at translate3d(0,0,0) and creates a new containing block,
-           breaking position:fixed for any descendant (e.g. a fixed nav rail)
-           on every page reached via a client-side transition. */
-        if (main) {
-          tl.fromTo(main, { y: 32 }, { y: 0, duration: 0.36, ease: 'power3.out', clearProps: 'transform' }, '<+=0.06');
+        // Clear the filter after the reveal so fixed descendants use the viewport again.
+        if (content && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          tl.fromTo(content, { opacity: 0.45, filter: 'blur(8px)' }, {
+            opacity: 1,
+            filter: 'blur(0px)',
+            duration: 0.38,
+            ease: 'power2.out',
+            clearProps: 'opacity,filter',
+          }, 0);
         }
       }
 
