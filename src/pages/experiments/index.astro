@@ -2,6 +2,15 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroTelemetry from '../../sections/HeroTelemetry.astro';
 import { experiments, statusMeta } from '../../data/experiments.js';
+
+const animationResources = [
+  { name: 'Arc UI', effect: 'Exploded View', description: 'A layered device opens in 3D, with labels that follow each part.', href: 'https://uiarc.dev/components/blocks/exploded-view' },
+  { name: 'WebberUI', effect: 'Exploded View Scroll', description: 'Scroll separates a stack, reveals each layer, then brings it back together.', href: 'https://webberui.com/docs/exploded-view-scroll' },
+  { name: 'Framekit UI', effect: 'Scroll Product Reveal', description: 'A device rotates before the layers open, with copy that changes along the way.', href: 'https://www.framekitui.live/docs/scroll-product-reveal' },
+  { name: 'GSAP Vault', effect: 'Exploded View Scroll', description: 'A pinned assembly with drawn callouts and spring-like scroll motion.', href: 'https://gsapvault.com/demos/exploded-view-scroll/' },
+  { name: 'Moving Parts', effect: 'Exploded View on Scroll', description: 'CSS 3D layers and technical callouts without WebGL.', href: 'https://movingparts.supply/components/exploded-view/' },
+  { name: 'Animorio', effect: 'Exploded Watch', description: 'A mechanical watch opens part by part to reveal its working movement.', href: 'https://animorio.com/en/animations/exploded-view-watch-on-scroll/' },
+];
 ---
 
 <BaseLayout title="Experiments">
@@ -17,6 +26,27 @@ import { experiments, statusMeta } from '../../data/experiments.js';
       Prototype section variants. Active experiment runs full-screen above - click any card below to compare variants on one page.
     </p>
   </div>
+
+  <section class="mx-auto mb-16 max-w-container-max px-margin-mobile md:px-margin-desktop" aria-labelledby="animation-resources-title">
+    <div class="mb-5 flex flex-wrap items-baseline justify-between gap-3">
+      <h2 id="animation-resources-title" class="font-headline-md text-headline-md text-on-surface">Animation Resources</h2>
+      <a href="/experiments/exploded-tech-stack" class="text-sm text-primary hover:underline">Try the Tech Stack prototype</a>
+    </div>
+    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {animationResources.map(resource => (
+        <li class="min-w-0">
+          <a href={resource.href} target="_blank" rel="noopener noreferrer" class="group block h-full rounded-xl border border-white/10 bg-white/[.025] p-5 transition-colors hover:border-primary/40 hover:bg-primary/5">
+            <p class="mb-2 text-sm text-secondary">{resource.name}</p>
+            <h3 class="mb-2 flex items-center justify-between gap-3 font-semibold text-on-surface">
+              {resource.effect}
+              <span class="material-symbols-outlined text-base text-primary" aria-hidden="true">arrow_outward</span>
+            </h3>
+            <p class="text-sm leading-relaxed text-on-surface-variant">{resource.description}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
 
   <!-- ── ACTIVE EXPERIMENT ─────────────────────── -->
   <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-4">

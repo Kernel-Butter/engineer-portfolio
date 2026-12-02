@@ -75,6 +75,18 @@ export const experiments = [
     ],
   },
   {
+    slug:     'exploded-tech-stack',
+    title:    'Exploded Tech Stack',
+    desc:     'Take apart an open-hardware ScaleNode enclosure to explore the interface, services, and data layers.',
+    category: 'TECH STACK',
+    icon:     'layers',
+    accent:   '#c0c1ff',
+    bg:       'radial-gradient(ellipse at center, rgba(140,140,255,.2), transparent 75%)',
+    variants: [
+      { key: 'ExplodedTechStack', label: 'Exploded Tech Stack', subtitle: 'Antmicro ScaleNode CAD assembly', status: 'experimental' },
+    ],
+  },
+  {
     slug:     'value-prop',
     title:    'VALUE PROP',
     desc:     'Value proposition section layout variants.',

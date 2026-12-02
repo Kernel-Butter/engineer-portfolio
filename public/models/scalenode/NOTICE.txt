@@ -1,0 +1,10 @@
+ScaleNode Raspberry Pi 4 enclosure
+Copyright 2021-2022 Antmicro <www.antmicro.com>
+Licensed under Apache-2.0. See LICENSE.
+
+Source (including the original assembly drawing):
+https://github.com/antmicro/scalenode-rpi4-enclosure/tree/c18223bc266c796f0b0c649c0fe950b2c80c035d
+
+assembly.glb is a tessellated conversion of rpi-cluster-enclosure-assembly.step.
+The original part geometry and assembly positions were retained. Materials were
+changed for the portfolio preview. The website adds the scroll-driven animation.
