@@ -1,7 +1,7 @@
 {
-  "sectionLabel": "// SYSTEM_CAPABILITIES",
-  "sectionTitle": "SYSTEM.CAPABILITIES",
-  "sectionSubtitle": "Every tool in the stack, suspended and alive. Move through to disturb the field.",
+  "sectionLabel": "Tools and frameworks",
+  "sectionTitle": "Tech Stack",
+  "sectionSubtitle": "Explore the tools I use for frontend development, testing, and deployment.",
   "visibility": { "header": true, "visualization": true, "categoryList": true },
   "categories": [
     { "icon": "memory", "label": "Core / Lang", "chips": ["HTML5", "CSS3", "JavaScript", "TypeScript", "JSX / TSX", "Vue 3"] },

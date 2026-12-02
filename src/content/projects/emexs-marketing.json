@@ -1,0 +1,17 @@
+{
+  "order": 13,
+  "label": "Emexs Marketing",
+  "section": {
+    "type": "project",
+    "visible": true,
+    "name": "Emexs Marketing",
+    "client": "Emexs Marketing",
+    "category": "Agency / Marketing Website",
+    "image": "/projects/emexs-marketing.png",
+    "imageAlt": "Official Emexs Marketing website preview",
+    "description": "I contributed to the Emexs Marketing website as part of the Dotlogics development team. The agency's site received an Awwwards Honorable Mention.",
+    "href": "https://emexs.es/",
+    "featured": false,
+    "projectType": "agency"
+  }
+}

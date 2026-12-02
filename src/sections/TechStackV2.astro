@@ -144,7 +144,7 @@ const show = { header: true, visualization: true, categoryList: true, ...tech.vi
       // WebGL can be unavailable in hardened browsers, remote sessions, or
       // power-saving environments. Keep the section usable instead of
       // throwing an uncaught error that can disrupt scrolling/navigation.
-      container.innerHTML = '<div class="absolute inset-0 flex items-center justify-center p-8 text-center font-code-snippet text-code-snippet text-on-surface-variant">INTERACTIVE_VISUALIZATION_UNAVAILABLE<br>Technology categories remain available.</div>';
+      container.innerHTML = '<div class="absolute inset-0 flex items-center justify-center p-8 text-center font-code-snippet text-code-snippet text-on-surface-variant">INTERACTIVE VISUALIZATION UNAVAILABLE<br>Technology categories remain available.</div>';
       return;
     }
     renderer.setSize(container.clientWidth, container.clientHeight);

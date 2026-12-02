@@ -11,10 +11,10 @@ const testimonialTemplates: Array<{
 }> = [
   {
     id: 1, span: 8, name: 'Marcus R.', initials: 'MR',
-    role: 'VP ENGINEERING @ NEURAL_SYNC',
+    role: 'VP ENGINEERING @ NEURAL SYNC',
     quote: 'The architectural decisions made during the core refactor didn\'t just solve our scaling issues; they laid a foundation we\'ll be building on for the next five years. Precision engineering meets uncompromising execution.',
     tags: [
-      { label: 'SYSTEM_ARCH', color: 'text-primary border-outline-variant/30' },
+      { label: 'SYSTEM ARCH', color: 'text-primary border-outline-variant/30' },
       { label: 'RUST',        color: 'text-primary border-outline-variant/30' },
     ],
     avatarGrad: 'from-primary/40 to-secondary/20', ringColor: 'border-primary/30', large: true,
@@ -36,7 +36,7 @@ const testimonialTemplates: Array<{
   },
   {
     id: 3, span: 4, name: 'David C.', initials: 'DC',
-    role: 'CTO @ QUANTUM_LEAP',
+    role: 'CTO @ QUANTUM LEAP',
     quote: 'An absolute machine. Turned our chaotic microservices into a streamlined, high-performance cluster.',
     tags: [{ label: 'DEVOPS', color: 'text-tertiary border-tertiary/20', dot: 'bg-tertiary' }],
     avatarGrad: 'from-tertiary/40 to-primary/20', ringColor: 'border-tertiary/30', large: false,
@@ -47,7 +47,7 @@ const testimonialTemplates: Array<{
   },
   {
     id: 4, span: 8, name: 'Sarah J.', initials: 'SJ',
-    role: 'LEAD SEC_OPS @ SHIELD_NET',
+    role: 'LEAD SEC OPS @ SHIELD NET',
     quote: 'When it comes to securing critical infrastructure, there is zero margin for error. The auditing and subsequent patching implemented were flawless. It\'s rare to find someone who understands deep systems-level security and can communicate it clearly to stakeholders.',
     tags: [],
     avatarGrad: 'from-primary/30 to-secondary/40', ringColor: 'border-primary/50', large: true,
@@ -80,7 +80,7 @@ const show = { header: true, testimonialGrid: true, ...content.testimonials.visi
     <!-- Header -->
     {show.header && <header class="tm-header flex flex-col gap-4">
       <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">
-        <span class="text-secondary opacity-50 font-code-snippet">//</span> {content.testimonials.sectionTitle}
+        <span class="text-secondary opacity-50 font-code-snippet"></span> {content.testimonials.sectionTitle}
       </h2>
       <p class="font-code-snippet text-code-snippet text-secondary max-w-2xl leading-relaxed">
         &gt; Executing query: SELECT * FROM endorsements WHERE impact &gt; 9000;<br />

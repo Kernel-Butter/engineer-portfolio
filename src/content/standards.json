@@ -1,6 +1,6 @@
 {
   "sectionLabel": "HOW I WORK",
   "sectionTitle": "Engineering Standards",
-  "sectionSubtitle": "Practices I hold consistently across projects, not live telemetry, just what I actually do before something ships.",
+  "sectionSubtitle": "Before release, I check accessibility, type coverage, and web performance.",
   "visibility": { "header": true, "standardsGrid": true }
 }

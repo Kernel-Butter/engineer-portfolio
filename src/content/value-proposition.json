@@ -1,24 +1,24 @@
 {
-  "sectionLabel": "SYSTEM_ARCHITECTURE_CAPABILITIES",
-  "sectionTitle": "Value Proposition",
+  "sectionLabel": "Frontend development",
+  "sectionTitle": "What I Build",
   "visibility": { "header": true, "statusBar": true },
   "cards": [
     {
-      "title": "Pixel-Perfect UI Systems",
+      "title": "Design Systems",
       "points": [
         "100% Design Token Compliance",
         "Scalable Modular Architecture"
       ]
     },
     {
-      "title": "Performance-First SPAs",
+      "title": "Fast Web Applications",
       "points": [
         "Sub-second LCP Delivery",
         "Optimized Bundle Budgets"
       ]
     },
     {
-      "title": "AI-Augmented Workflows",
+      "title": "AI-Assisted Development",
       "points": [
         "Native LLM Integration",
         "Context-Aware UX Models"

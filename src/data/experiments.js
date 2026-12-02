@@ -1,7 +1,7 @@
 export const experiments = [
   {
     slug:     'think-ring',
-    title:    'THINK_RING',
+    title:    'THINK RING',
     desc:     'Rain World Guardian halo - 7 concentric ring bands of Thai-abugida glyphs rotating in alternating directions, grazing circles with opposite-phase size pulsing, rough ink strokes.',
     category: 'WEBGL',
     icon:     'blur_on',
@@ -13,7 +13,7 @@ export const experiments = [
   },
   {
     slug:     'think-ring-ii',
-    title:    'THINK_RING_II',
+    title:    'THINK RING II',
     desc:     'Rain World Guardian halo - duplicate canvas with fresh random seed. Each load generates a new layout of ring bands, empty sectors, wobble offsets and glyph counts.',
     category: 'WEBGL',
     icon:     'blur_circular',
@@ -25,7 +25,7 @@ export const experiments = [
   },
   {
     slug:     'lattice-sphere',
-    title:    'LATTICE_SPHERE',
+    title:    'LATTICE SPHERE',
     desc:     'Geodesic lattice sphere with organic vertex displacement. IcosahedronGeometry + barycentric shader for open-hole struts + UnrealBloomPass. Camera orbits and dips below the sphere over time.',
     category: 'WEBGL',
     icon:     'blur_circular',
@@ -37,7 +37,7 @@ export const experiments = [
   },
   {
     slug:     'ai-workflow',
-    title:    'AI_WORKFLOW',
+    title:    'AI WORKFLOW',
     desc:     'Terminal-style and graph-based AI pipeline visualizations.',
     category: 'WORKFLOW',
     icon:     'account_tree',
@@ -50,9 +50,9 @@ export const experiments = [
   },
   {
     slug:     'tech-stack',
-    title:    'TECH_STACK',
+    title:    'TECH STACK',
     desc:     'Skills and technology proficiency visualized two ways.',
-    category: 'TECH_STACK',
+    category: 'TECH STACK',
     icon:     'hub',
     accent:   '#4edea3',
     bg:       'radial-gradient(ellipse 100% 80% at 50% 50%, rgba(78,222,163,.11) 0%, transparent 70%)',
@@ -64,9 +64,9 @@ export const experiments = [
   },
   {
     slug:     'value-prop',
-    title:    'VALUE_PROP',
+    title:    'VALUE PROP',
     desc:     'Value proposition section layout variants.',
-    category: 'VALUE_PROP',
+    category: 'VALUE PROP',
     icon:     'article',
     accent:   '#c0c1ff',
     bg:       'radial-gradient(ellipse 70% 60% at 30% 50%, rgba(192,193,255,.1) 0%, transparent 65%), radial-gradient(ellipse 50% 50% at 75% 50%, rgba(192,193,255,.07) 0%, transparent 60%)',
@@ -77,9 +77,9 @@ export const experiments = [
   },
   {
     slug:     'mechanical-grid',
-    title:    'MECHANICAL_GRID',
+    title:    'MECHANICAL GRID',
     desc:     'Mouse-driven split-flap display board. Each cell flips as the cursor sweeps across.',
-    category: 'UI_COMPONENT',
+    category: 'UI COMPONENT',
     icon:     'apps',
     accent:   '#ffc542',
     bg:       'repeating-linear-gradient(0deg,rgba(255,197,66,.04) 0px,rgba(255,197,66,.04) 1px,transparent 1px,transparent 24px),repeating-linear-gradient(90deg,rgba(255,197,66,.04) 0px,rgba(255,197,66,.04) 1px,transparent 1px,transparent 24px)',
@@ -89,9 +89,9 @@ export const experiments = [
   },
   {
     slug:     'button-animations',
-    title:    'BUTTON_ANIMATIONS',
+    title:    'BUTTON ANIMATIONS',
     desc:     'A catalogue of button micro-interactions: magnetic, ripple, shimmer, and particle effects.',
-    category: 'UI_COMPONENT',
+    category: 'UI COMPONENT',
     icon:     'touch_app',
     accent:   '#ff7eb3',
     bg:       'radial-gradient(ellipse 80% 60% at 50% 50%, rgba(255,126,179,.1) 0%, transparent 70%)',
@@ -101,7 +101,7 @@ export const experiments = [
   },
   {
     slug:     'samsung-hello',
-    title:    'SAMSUNG_HELLO',
+    title:    'SAMSUNG HELLO',
     desc:     'SVG path-draw animation spelling "hello" and "xin chào" in a Samsung Bold Tech aesthetic. Angular geometric letterforms with sequenced stroke-dashoffset reveals and spring-style easing.',
     category: 'ANIMATION',
     icon:     'draw',
@@ -113,9 +113,9 @@ export const experiments = [
   },
   {
     slug:     'variable-font-proximity',
-    title:    'VARIABLE_FONT_PROXIMITY',
+    title:    'VARIABLE FONT PROXIMITY',
     desc:     'Each character\'s font-weight interpolates from thin (wght 100) to bold (wght 900) based on cursor distance. Quadratic proximity mapping within a configurable radius.',
-    category: 'UI_COMPONENT',
+    category: 'UI COMPONENT',
     icon:     'text_fields',
     accent:   '#4edea3',
     bg:       'radial-gradient(ellipse 70% 60% at 50% 50%, rgba(78,222,163,.12) 0%, transparent 70%)',
@@ -125,9 +125,9 @@ export const experiments = [
   },
   {
     slug:     'heading-reveal-combo',
-    title:    'HEADING_REVEAL_COMBO',
+    title:    'HEADING REVEAL COMBO',
     desc:     'Scroll-triggered character blur/rise entrance, then cursor-proximity font-weight interpolation + baseline drift takes over once revealed. Toggles for drift and color-spotlight variants.',
-    category: 'UI_COMPONENT',
+    category: 'UI COMPONENT',
     icon:     'draw',
     accent:   '#4edea3',
     bg:       'radial-gradient(ellipse 70% 60% at 50% 50%, rgba(78,222,163,.12) 0%, transparent 70%)',
@@ -137,7 +137,7 @@ export const experiments = [
   },
   {
     slug:     'page-transitions',
-    title:    'PAGE_TRANSITIONS',
+    title:    'PAGE TRANSITIONS',
     desc:     'Five candidate page transition animations shown side-by-side as live looping previews.',
     category: 'ANIMATION',
     icon:     'transition_slide',
@@ -149,7 +149,7 @@ export const experiments = [
   },
   {
     slug:     'font-compare',
-    title:    'FONT_COMPARE',
+    title:    'FONT COMPARE',
     desc:     'Same headline, body copy and code snippet rendered in 5 candidate font pairings, side by side.',
     category: 'TYPOGRAPHY',
     icon:     'text_fields',

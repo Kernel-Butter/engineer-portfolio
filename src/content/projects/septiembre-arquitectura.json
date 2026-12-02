@@ -6,7 +6,7 @@
     "visible": true,
     "name": "Septiembre Arquitectura",
     "client": "Septiembre Arquitectura",
-    "category": "Architecture / Portfolio",
+    "category": "Architecture / Marketing Website",
     "period": "2024 - 2025",
     "image": "/projects/septiembre.jpg",
     "tech": [
@@ -16,7 +16,7 @@
       "GSAP",
       "ScrollTrigger"
     ],
-    "description": "Minimalist portfolio for a Barcelona and Mexico-based architecture studio, with scroll-driven visual storytelling.",
+    "description": "I worked with the Dotlogics team on front-end development for Emexs Marketing, building parts of a marketing website for Septiembre Arquitectura. Scroll-driven animations and an interactive project gallery showcase the work of the Barcelona and Mexico-based architecture studio.",
     "highlights": [
       "Built a hero section with animation and scroll-driven visual storytelling",
       "Implemented a scrollable project grid with smooth thumbnail-to-detail transitions"

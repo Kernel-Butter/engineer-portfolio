@@ -21,7 +21,7 @@ const show = { header: true, viewAll: true, ...projects.visibility };
         <span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">{projects.sectionLabel}</span>
       </div>
       <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4">
-        <span class="text-secondary">//</span> <span>{projects.sectionTitle}</span>
+        {projects.sectionTitle}
       </h2>
       <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">{projects.sectionSubtitle}</p>
     </header>}
@@ -54,7 +54,7 @@ const show = { header: true, viewAll: true, ...projects.visibility };
 
           <!-- Copy -->
           <div class={`md:col-span-5 ${i % 2 === 1 ? 'md:order-1' : ''}`}>
-            <span class="font-code-snippet text-code-snippet text-secondary">0{i + 1} //</span>
+            <span class="font-code-snippet text-code-snippet text-secondary">0{i + 1}</span>
             <h3 class="font-headline-md text-headline-md text-primary mt-2 mb-3">{p.name}</h3>
 
             <div class="flex gap-2 flex-wrap mb-6">
@@ -69,7 +69,7 @@ const show = { header: true, viewAll: true, ...projects.visibility };
               <span class="font-code-snippet text-code-snippet text-outline">{p.category}</span>
               {p.href ? (
                 <a href={p.href} target="_blank" rel="noopener noreferrer" class="font-code-snippet text-code-snippet text-secondary hover:text-primary transition-colors flex items-center gap-1 whitespace-nowrap">
-                  VIEW_LIVE <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                  View live site <span class="material-symbols-outlined text-sm">arrow_forward</span>
                 </a>
               ) : (
                 <span class="font-code-snippet text-code-snippet text-outline whitespace-nowrap">NDA - no link</span>
@@ -87,7 +87,7 @@ const show = { header: true, viewAll: true, ...projects.visibility };
         href="/projects"
         class="px-8 py-4 border border-primary/30 text-primary font-code-snippet text-code-snippet rounded hover:bg-primary/10 hover:border-primary/50 transition-colors flex items-center gap-2"
       >
-        VIEW_ALL_PROJECTS <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        VIEW ALL PROJECTS <span class="material-symbols-outlined text-sm">arrow_forward</span>
       </a>
     </div>}
 

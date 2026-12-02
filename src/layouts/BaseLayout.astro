@@ -76,7 +76,7 @@ const socialImageURL = seo.socialImage && seo.siteUrl ? new URL(seo.socialImage,
 </head>
 <body class="antialiased">
 
-  <a href="#page-content" class="skip-link bg-primary text-on-primary px-4 py-2 rounded font-code-snippet">SKIP_TO_CONTENT</a>
+  <a href="#page-content" class="skip-link bg-primary text-on-primary px-4 py-2 rounded font-code-snippet">SKIP TO CONTENT</a>
 
   <Preloader />
   <SmoothScroll />
@@ -86,8 +86,8 @@ const socialImageURL = seo.socialImage && seo.siteUrl ? new URL(seo.socialImage,
   <div id="pt-overlay" transition:persist aria-hidden="true"
        style="position:fixed;inset:0;z-index:500;pointer-events:none;visibility:hidden;background:#03030a;display:flex;align-items:center;justify-content:center;">
     <div style="display:flex;flex-direction:column;gap:10px;">
-      <span id="pt-line1" style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.10em;color:rgba(192,193,255,.85);opacity:0;white-space:nowrap;">&gt; NAVIGATING...</span>
-      <span id="pt-line2" style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.10em;color:rgba(78,222,163,.9);opacity:0;white-space:nowrap;">&gt; DONE ✓</span>
+      <span id="pt-line1" style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.10em;color:rgba(192,193,255,.85);opacity:0;white-space:nowrap;">NAVIGATING...</span>
+      <span id="pt-line2" style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.10em;color:rgba(78,222,163,.9);opacity:0;white-space:nowrap;">DONE ✓</span>
     </div>
   </div>
 
@@ -105,7 +105,7 @@ const socialImageURL = seo.socialImage && seo.siteUrl ? new URL(seo.socialImage,
         <nav class="flex flex-wrap justify-center gap-6">
           {contact.githubHref && <a href={contact.githubHref} target="_blank" rel="noopener noreferrer" class="font-code-snippet text-code-snippet text-on-surface-variant hover:text-primary underline underline-offset-4 transition-colors">GITHUB</a>}
           {contact.linkedinHref && <a href={contact.linkedinHref} target="_blank" rel="noopener noreferrer" class="font-code-snippet text-code-snippet text-on-surface-variant hover:text-primary underline underline-offset-4 transition-colors">LINKEDIN</a>}
-          {contact.cvHref && <a href={contact.cvHref} target="_blank" rel="noopener noreferrer" class="font-code-snippet text-code-snippet text-on-surface-variant hover:text-primary underline underline-offset-4 transition-colors">CV_DL</a>}
+          {contact.cvHref && <a href={contact.cvHref} target="_blank" rel="noopener noreferrer" class="font-code-snippet text-code-snippet text-on-surface-variant hover:text-primary underline underline-offset-4 transition-colors">Download CV</a>}
           {contact.contactEmail && <a href={`mailto:${contact.contactEmail}`} class="font-code-snippet text-code-snippet text-on-surface-variant hover:text-primary underline underline-offset-4 transition-colors">EMAIL</a>}
         </nav>
       </div>

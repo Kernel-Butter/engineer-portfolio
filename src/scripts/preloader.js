@@ -146,7 +146,7 @@ export async function initPreloader(onComplete) {
 
   // ── Completion ─────────────────────────────────────────────────────────────
   setProgress(100);
-  els.file.textContent = 'SYSTEM_READY';
+  els.file.textContent = 'SYSTEM READY';
   els.status.textContent = 'Booting Engineering Identity...';
   els.status.classList.replace('text-tertiary', 'text-secondary');
   addLog('All assets preloaded. Mounting interface...');

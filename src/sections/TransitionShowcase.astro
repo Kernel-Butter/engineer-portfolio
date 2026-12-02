@@ -1,43 +1,43 @@
 ---
 const transitions = [
   {
-    id: 'glitch', name: 'GLITCH_SPLIT', accent: '#c0c1ff', duration: '350ms', complexity: 'Medium',
+    id: 'glitch', name: 'GLITCH SPLIT', accent: '#c0c1ff', duration: '350ms', complexity: 'Medium',
     desc: 'RGB channels separate briefly, white flash snaps to new page.',
   },
   {
-    id: 'scanline', name: 'SCANLINE_CURTAIN', accent: '#44e2cd', duration: '200ms', complexity: 'Low',
+    id: 'scanline', name: 'SCANLINE CURTAIN', accent: '#44e2cd', duration: '200ms', complexity: 'Low',
     desc: 'Bright horizontal line sweeps top → bottom, revealing the next page underneath.',
   },
   {
-    id: 'wipe', name: 'VERTICAL_WIPE', accent: '#4edea3', duration: '400ms', complexity: 'Low',
+    id: 'wipe', name: 'VERTICAL WIPE', accent: '#4edea3', duration: '400ms', complexity: 'Low',
     desc: 'Two panels close from left + right edges simultaneously, split to reveal new content.',
   },
   {
-    id: 'flash', name: 'TERMINAL_FLASH', accent: '#ffc542', duration: '250ms', complexity: 'Low',
+    id: 'flash', name: 'TERMINAL FLASH', accent: '#ffc542', duration: '250ms', complexity: 'Low',
     desc: 'Solid black slams in with typing monospace text, then instantly cuts to the new page.',
   },
   {
-    id: 'dissolve', name: 'BLOCK_DISSOLVE', accent: '#ff7eb3', duration: '500ms', complexity: 'High',
+    id: 'dissolve', name: 'BLOCK DISSOLVE', accent: '#ff7eb3', duration: '500ms', complexity: 'High',
     desc: 'Screen shatters into a pixel grid, blocks blink out in a staggered diagonal wave.',
   },
   {
-    id: 'crt', name: 'CRT_POWEROFF', accent: '#c0c1ff', duration: '400ms', complexity: 'Low',
+    id: 'crt', name: 'CRT POWEROFF', accent: '#c0c1ff', duration: '400ms', complexity: 'Low',
     desc: 'Screen collapses vertically to a bright line (CRT shutoff), then expands on the new page.',
   },
   {
-    id: 'venetian', name: 'VENETIAN_BLIND', accent: '#44e2cd', duration: '300ms', complexity: 'Low',
+    id: 'venetian', name: 'VENETIAN BLIND', accent: '#44e2cd', duration: '300ms', complexity: 'Low',
     desc: 'Horizontal strips slide in alternating left/right to cover old page, then reverse out.',
   },
   {
-    id: 'iris', name: 'RADIAL_IRIS', accent: '#4edea3', duration: '350ms', complexity: 'Low',
+    id: 'iris', name: 'RADIAL IRIS', accent: '#4edea3', duration: '350ms', complexity: 'Low',
     desc: 'Circular mask closes to a point at center (camera iris), then opens on the new page.',
   },
   {
-    id: 'static', name: 'SIGNAL_DROPOUT', accent: '#ffc542', duration: '300ms', complexity: 'Medium',
+    id: 'static', name: 'SIGNAL DROPOUT', accent: '#ffc542', duration: '300ms', complexity: 'Medium',
     desc: 'Full-screen TV static noise takes over briefly, new page fades in like a signal locking.',
   },
   {
-    id: 'combo', name: 'DISSOLVE_BOOT_HEX', accent: '#c0c1ff', duration: '490ms', complexity: 'High',
+    id: 'combo', name: 'DISSOLVE BOOT HEX', accent: '#c0c1ff', duration: '490ms', complexity: 'High',
     desc: 'Blocks shatter out → terminal boot lines run in the void → hex cells open from center revealing new page.',
   },
 ];
@@ -49,7 +49,7 @@ const transitions = [
     <header class="mb-14">
       <div class="flex items-center gap-3 mb-4">
         <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-        <span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">// PAGE_TRANSITIONS</span>
+        <span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">PAGE TRANSITIONS</span>
       </div>
       <h2 class="font-headline-lg text-headline-lg text-on-surface mb-3">Transition Showcase</h2>
       <p class="font-body-md text-body-md text-on-surface-variant max-w-xl">
@@ -75,7 +75,7 @@ const transitions = [
                 <div class="ts-mock-bar" style="width:72%"></div>
                 <div class="ts-mock-bar" style="width:50%"></div>
               </div>
-              <div class="ts-page-label" style={`color:${t.accent}`}>PAGE_A</div>
+              <div class="ts-page-label" style={`color:${t.accent}`}>PAGE A</div>
             </div>
 
             <!-- Page B -->
@@ -89,7 +89,7 @@ const transitions = [
                 <div class="ts-mock-bar" style="width:45%"></div>
                 <div class="ts-mock-bar" style="width:75%"></div>
               </div>
-              <div class="ts-page-label" style={`color:${t.accent}`}>PAGE_B</div>
+              <div class="ts-page-label" style={`color:${t.accent}`}>PAGE B</div>
             </div>
 
             <!-- Per-transition overlays -->

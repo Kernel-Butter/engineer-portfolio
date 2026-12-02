@@ -149,7 +149,7 @@ export const prerender = true;
                     (item.chips || item.tags || item.tech) && h('div', { class: 'flex flex-wrap gap-2 mt-4' },
                       ...list(item.chips || item.tags || item.tech).map((chip, chipIndex) => h('span', { key: chipIndex, class: 'chip font-label-sm text-label-sm px-3 py-1 text-on-surface-variant rounded' }, text(chip)))
                     ),
-                    item.href && h('a', { href: item.href, class: 'inline-block text-secondary font-code-snippet text-code-snippet mt-4' }, 'VIEW_LIVE →')
+                    item.href && h('a', { href: item.href, class: 'inline-block text-secondary font-code-snippet text-code-snippet mt-4' }, 'View live site →')
                   ))
                 ),
                 data.bookCallTitle && h('div', { class: 'bento-card rounded-xl p-6 mt-6' },
