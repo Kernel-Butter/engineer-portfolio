@@ -63,6 +63,18 @@ export const experiments = [
     ],
   },
   {
+    slug:     'how-i-build',
+    title:    'How I Build',
+    desc:     'A homepage tech stack prototype covering frontend development, styling, motion, and backend systems.',
+    category: 'TECH STACK',
+    icon:     'layers',
+    accent:   '#c0c1ff',
+    bg:       'radial-gradient(ellipse at center, rgba(140,140,255,.15), transparent 75%)',
+    variants: [
+      { key: 'HowIBuild', label: 'How I Build', subtitle: 'Project previews and a tabbed development workflow', status: 'experimental' },
+    ],
+  },
+  {
     slug:     'value-prop',
     title:    'VALUE PROP',
     desc:     'Value proposition section layout variants.',
