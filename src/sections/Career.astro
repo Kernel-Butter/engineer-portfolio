@@ -1,5 +1,6 @@
 ---
 import content from '../content/index.js';
+import ColorBends from '../components/effects/ColorBends';
 const { career } = content;
 const employerLogos: Record<string, { src: string; dark?: boolean; accent: string }> = {
   'THE WHITE BOUTIQUE': { src: '/employers/the-white-boutique.png', accent: '#d8b8f0' },
@@ -87,7 +88,14 @@ const legacyRoles = [
     </div>
 
     <!-- Timeline -->
-    <div class="timeline-container relative w-full pb-12">
+    <div class="timeline-container relative isolate w-full pb-12">
+
+      {roles.length > 0 && (
+        <div class="career-card-background" aria-hidden="true">
+          <ColorBends client:visible rotation={43} autoRotate={-1} speed={0.1}
+            colors={['#9b7dff', '#43318c', '#35958f']} mouseInfluence={0} parallax={0} />
+        </div>
+      )}
 
       <!-- SVG vertical line -->
       <svg class="timeline-line-svg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="0 0 4 1000">
@@ -155,6 +163,29 @@ const legacyRoles = [
 </section>
 
 <style>
+  .career-card-background {
+    position: absolute;
+    inset-block: -2rem;
+    left: 50%;
+    width: min(calc(100% + 8rem), calc(100vw - 1rem));
+    transform: translateX(-50%);
+    z-index: -1;
+    pointer-events: none;
+    mask-image: linear-gradient(to right, transparent, #000 11%, #000 89%, transparent);
+  }
+  .career-card-background :global(.color-bends-container) { opacity: .34; }
+  .career-card-background::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+      var(--page-background) 0%,
+      color-mix(in srgb, var(--page-background) 85%, transparent) 13%,
+      transparent 36%,
+      transparent 64%,
+      color-mix(in srgb, var(--page-background) 85%, transparent) 87%,
+      var(--page-background) 100%);
+  }
   .employer-card {
     --employer-accent: #c0c1ff;
     --chroma-x: 50%;
