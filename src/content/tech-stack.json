@@ -1,7 +1,7 @@
 {
   "sectionLabel": "Tools and frameworks",
   "sectionTitle": "Tech Stack",
-  "sectionSubtitle": "Explore the tools I use for frontend development, testing, and deployment.",
+  "sectionSubtitle": "Tools I use to build, test, and ship web experiences.",
   "visibility": { "header": true, "visualization": true, "categoryList": true },
   "categories": [
     { "icon": "memory", "label": "Core / Lang", "chips": ["HTML5", "CSS3", "JavaScript", "TypeScript", "JSX / TSX", "Vue 3"] },

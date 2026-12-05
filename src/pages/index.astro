@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SlicedWaves from '../components/effects/SlicedWaves';
 import Hero from '../sections/Hero.astro';
 import ValueProp from '../sections/ValuePropV2.astro';
 import Projects from '../sections/Projects.astro';
@@ -34,8 +35,88 @@ const sections = (layout.sections ?? []).filter(item => {
 });
 ---
 <BaseLayout>
-  {sections.map(item => {
+  {sections.map((item, index) => {
     const Section = sectionRegistry[item.section];
-    return <Section />;
+    const previous = sections[index - 1]?.section;
+    const showWaves = (item.section === 'career' && previous === 'projects')
+      || (item.section === 'projects' && previous === 'career');
+    if (!showWaves) return <Section />;
+    return (
+      <div class="section-with-waves">
+        <div class="section-waves" aria-hidden="true">
+          <SlicedWaves client:visible color1="#bdb0ff" color2="#8069db" color3="#66c9c3"
+            position={0.57} ribbonHeight={0.3} speed={0.55} opacity={0.54}
+            intro={false} dpr={1} />
+        </div>
+        <Section />
+      </div>
+    );
   })}
 </BaseLayout>
+
+<style>
+  .section-with-waves { position: relative; isolation: isolate; }
+  .section-waves {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: clamp(11rem, 22vw, 19rem);
+    pointer-events: none;
+    overflow: hidden;
+    background: radial-gradient(ellipse at center, rgb(128 105 219 / 7%), transparent 68%);
+    mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 76%, transparent);
+  }
+</style>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMotion.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+
+    const headings = document.querySelectorAll<HTMLElement>('#page-content section:not(#hero) :is(h2, h3)');
+    if (!headings.length) return;
+
+    const animations = new Set<Animation>();
+    const play = (element: HTMLElement, keyframes: Keyframe[], options: KeyframeAnimationOptions) => {
+      const animation = element.animate(keyframes, options);
+      animations.add(animation);
+      const release = () => animations.delete(animation);
+      animation.addEventListener('finish', release, { once: true });
+      animation.addEventListener('cancel', release, { once: true });
+    };
+
+    const observer = new IntersectionObserver(entries => {
+      if (reducedMotion.matches) return;
+      for (const entry of entries) {
+        if (!entry.isIntersecting || !(entry.target instanceof HTMLElement)) continue;
+        const heading = entry.target;
+        observer.unobserve(heading);
+        const isSectionTitle = heading.tagName === 'H2';
+        play(heading, [
+          { opacity: 0.35, translate: isSectionTitle ? '0 .36em' : '0 .18em', clipPath: 'inset(0 -0.1em 85% -0.1em)' },
+          { opacity: 1, translate: '0 0', clipPath: 'inset(-0.18em -0.1em -0.24em -0.1em)' },
+        ], { duration: isSectionTitle ? 580 : 390, easing: 'cubic-bezier(.22,1,.36,1)' });
+
+        const intro = heading.nextElementSibling;
+        if (isSectionTitle && intro instanceof HTMLParagraphElement) {
+          play(intro, [
+            { opacity: 0.45, translate: '0 7px' },
+            { opacity: 1, translate: '0 0' },
+          ], { duration: 480, delay: 100, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+        }
+      }
+    }, { rootMargin: '0px 0px -12% 0px' });
+
+    headings.forEach(heading => observer.observe(heading));
+    const cleanup = () => {
+      observer.disconnect();
+      animations.forEach(animation => animation.cancel());
+      animations.clear();
+      reducedMotion.removeEventListener('change', onMotionChange);
+      document.removeEventListener('astro:before-swap', cleanup);
+    };
+    const onMotionChange = () => { if (reducedMotion.matches) cleanup(); };
+    reducedMotion.addEventListener('change', onMotionChange);
+    document.addEventListener('astro:before-swap', cleanup, { once: true });
+  });
+</script>

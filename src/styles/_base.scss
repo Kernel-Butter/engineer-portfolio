@@ -4,13 +4,14 @@
   --font-display: 'Space Grotesk', sans-serif;
   --font-body:    'Inter', sans-serif;
   --font-mono:    'JetBrains Mono', monospace;
+  --page-background: #0a0a0a;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
 
 body {
-  background-color: #0a0a0a;
+  background-color: var(--page-background);
   color: #e5e2e1;
   margin: 0;
   padding: 0;

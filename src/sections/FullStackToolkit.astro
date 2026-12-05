@@ -1,0 +1,201 @@
+﻿---
+import xpensly from '../content/projects/xpensly.json';
+import catering from '../content/projects/twb-catering.json';
+
+// Brand marks from Simple Icons. The Playwright mark is from Devicon.
+const groups = [
+  ["Frontend", "web", "#a7c9ff", [
+    ["React", "react", "#67d8f2"],
+    ["Next.js", "nextdotjs", "#f0eefc"],
+    ["TypeScript", "typescript", "#80bafa"],
+    ["Tailwind CSS", "tailwindcss", "#62dce5"],
+    ["shadcn/ui", "shadcnui", "#f0eefc"],
+  ]],
+  ["Backend & APIs", "lan", "#ffadb9", [
+    ["Node.js", "nodedotjs", "#a1dc8c"],
+    ["NestJS", "nestjs", "#ff748d"],
+    ["GraphQL", "graphql", "#ff87c7"],
+    ["Swagger", "swagger", "#b3e786"],
+    ["Socket.IO", "socketdotio", "#d9dcf0"],
+  ]],
+  ["Data & persistence", "database", "#a3e2cc", [
+    ["PostgreSQL", "postgresql", "#88b9ee"],
+    ["Redis", "redis", "#ff887a"],
+    ["Prisma", "prisma", "#d9dcf0"],
+    ["Supabase", "supabase", "#73e3ac"],
+  ]],
+  ["AI & developer tools", "auto_awesome", "#d8b8ff", [
+    ["OpenAI", "openai", "#eeedf7"],
+    ["Anthropic", "anthropic", "#f3aa90"],
+    ["LangChain", "langchain", "#a2dfcc"],
+    ["Hugging Face", "huggingface", "#ffd477"],
+    ["Ollama", "ollama", "#eeedf7"],
+    ["GitHub Copilot", "githubcopilot", "#d8b8ff"],
+  ]],
+  ["Testing & reliability", "fact_check", "#f4d58d", [
+    ["Vitest", "vitest", "#b8dc75"],
+    ["Playwright", "playwright", "#9bdc89"],
+    ["ESLint", "eslint", "#b8a8ff"],
+    ["Sentry", "sentry", "#e5a9e8"],
+  ]],
+  ["Delivery & infrastructure", "cloud_upload", "#b9c4ff", [
+    ["GitHub", "github", "#eeedf7"],
+    ["GitHub Actions", "githubactions", "#91b7ff"],
+    ["Docker", "docker", "#78bfff"],
+    ["AWS", "amazonwebservices", "#ffc170"],
+    ["Vercel", "vercel", "#eeedf7"],
+  ]],
+] as const;
+
+const toolsBySlug = new Map(groups.flatMap(group => [...group[3]]).map(tool => [tool[1], tool] as const));
+const capabilities = [
+  {
+    title: 'Build the interface',
+    description: 'Responsive screens with clear loading, error, and success states.',
+    tools: ['react', 'nextdotjs', 'typescript'],
+    proof: 'See Xpensly’s offline-first interface',
+    href: xpensly.section.href,
+  },
+  {
+    title: 'Connect the system',
+    description: 'APIs, persistent data, and integrations behind the user experience.',
+    tools: ['nodedotjs', 'nestjs', 'postgresql', 'supabase'],
+    proof: 'See Xpensly’s synced expense tracker',
+    href: xpensly.section.href,
+  },
+  {
+    title: 'Ship with confidence',
+    description: 'Test the flows users rely on and monitor performance after release.',
+    tools: ['vitest', 'playwright', 'vercel'],
+    proof: 'See the live TWB Catering checkout',
+    href: catering.section.href,
+  },
+] as const;
+---
+
+<section class="toolkit mx-auto max-w-container-max px-margin-mobile md:px-margin-desktop" aria-labelledby="toolkit-title">
+  <header class="toolkit-header">
+    <h2 id="toolkit-title" class="text-on-surface">My Engineering Stack</h2>
+    <p class="text-on-surface-variant">TypeScript-first. React on the frontend, Node.js on the backend.</p>
+  </header>
+
+  <div class="toolkit-grid">
+    {capabilities.map(capability => (
+      <article class="toolkit-group capability">
+        <h3>{capability.title}</h3>
+        <p>{capability.description}</p>
+        <ul class="capability-tools" aria-label="Relevant tools">
+          {capability.tools.map(slug => {
+            const tool = toolsBySlug.get(slug);
+            if (!tool) return null;
+            const [name, , color] = tool;
+            return (
+              <li><span class="tool-logo" aria-hidden="true" style={`--logo: url('/icons/toolkit/${slug}.svg'); --brand: ${color}`}></span>{name}</li>
+            );
+          })}
+        </ul>
+        <a class="capability-link" href={capability.href}>{capability.proof}</a>
+      </article>
+    ))}
+  </div>
+
+  <div class="toolkit-note text-on-surface-variant">
+    <p>I use AI for scaffolding and review the output before it ships.</p>
+    <a class="capability-link" href="#full-toolkit">Explore the full toolkit</a>
+  </div>
+
+  <h3 id="full-toolkit" class="toolkit-directory-title">Full toolkit</h3>
+  <div class="toolkit-grid">
+    {groups.map(([heading, symbol, accent, tools], index) => (
+      <section class="toolkit-group" aria-labelledby={`toolkit-group-${index}`} style={`--group-accent: ${accent}`}>
+        <h4 id={`toolkit-group-${index}`}>
+          <span class="material-symbols-outlined group-symbol" aria-hidden="true">{symbol}</span>
+          {heading}
+        </h4>
+        <ul class="tool-list">
+          {tools.map(([name, slug, color]) => (
+            <li class="tool">
+              <span class="tool-logo" aria-hidden="true" style={`--logo: url('/icons/toolkit/${slug}.svg'); --brand: ${color}`}></span>
+              <span class="tool-name">{name}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</section>
+
+<style>
+  .toolkit { padding-block: clamp(2.75rem, 7vw, 5.75rem); visibility: visible; }
+  .toolkit-header { margin-block-end: clamp(1.75rem, 4vw, 3.5rem); }
+  .toolkit-header h2 { font-size: clamp(2.1rem, 5.8vw, 4.75rem); line-height: 1.05; letter-spacing: -.055em; font-weight: 650; }
+  .toolkit-header p { max-width: 52ch; margin-block-start: .75rem; line-height: 1.6; }
+  .toolkit-grid { display: grid; gap: .875rem; }
+  .toolkit-group {
+    min-width: 0;
+    padding: clamp(.95rem, 2vw, 1.5rem);
+    border: 1px solid rgb(192 193 255 / 15%);
+    border-radius: 1rem;
+    background: radial-gradient(ellipse at top left, color-mix(in srgb, var(--group-accent) 7%, transparent), transparent 75%), theme('colors.surface-container-lowest');
+  }
+  .toolkit-group :is(h3, h4) {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    margin: 0 0 .95rem;
+    color: theme('colors.on-surface');
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .group-symbol { color: var(--group-accent); font-size: 1.15rem; }
+  .capability { --group-accent: #c0c1ff; display: flex; flex-direction: column; }
+  .capability h3 { font-size: 1.125rem; margin-block-end: .5rem; }
+  .capability p { color: theme('colors.on-surface-variant'); line-height: 1.55; }
+  .capability-tools { display: flex; flex-wrap: wrap; gap: .6rem .8rem; list-style: none; margin: 1rem 0 1.15rem; padding: 0; }
+  .capability-tools li { display: flex; align-items: center; gap: .35rem; font-size: .8125rem; }
+  .capability-tools .tool-logo { width: 1rem; height: 1rem; flex: none; }
+  .capability-link { color: theme('colors.primary'); text-decoration: underline; text-underline-offset: .25em; }
+  .capability > a { align-self: flex-start; margin-block-start: auto; font-size: .875rem; }
+  .toolkit-note { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1.5rem; margin-block: 1.25rem clamp(2.5rem, 6vw, 4.5rem); font-size: .9375rem; }
+  .toolkit-directory-title { margin-block-end: 1rem; font-size: 1.45rem; font-weight: 600; scroll-margin-top: 9rem; }
+  .tool-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; list-style: none; margin: 0; padding: 0; }
+  .tool {
+    min-width: 0;
+    display: grid;
+    grid-template-rows: 2rem auto;
+    align-content: center;
+    justify-items: center;
+    gap: .4rem;
+    min-height: 5rem;
+    padding: .45rem .2rem;
+    border-radius: .6rem;
+    color: theme('colors.on-surface-variant');
+    text-align: center;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+  .tool-logo {
+    width: 1.7rem;
+    height: 1.7rem;
+    align-self: center;
+    background: var(--brand);
+    mask: var(--logo) center / contain no-repeat;
+    transition: transform 200ms cubic-bezier(.2,.8,.2,1);
+  }
+  .tool-name { font-size: .8125rem; line-height: 1.25; overflow-wrap: anywhere; }
+  @media (hover: hover) {
+    .tool:hover { background-color: rgb(192 193 255 / 8%); color: theme('colors.on-surface'); }
+    .tool:hover .tool-logo { transform: translateY(-3px) scale(1.08); }
+  }
+  @media (min-width: 39rem) { .toolkit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 64rem) { .toolkit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .toolkit-group { animation: toolkit-in linear both; animation-timeline: view(); animation-range: entry 0% cover 24%; }
+      @keyframes toolkit-in { from { opacity: .55; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tool, .tool-logo { transition: none; }
+    .tool:hover .tool-logo { transform: none; }
+  }
+</style>

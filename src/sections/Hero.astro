@@ -1,5 +1,6 @@
 ---
 import ThinkRingV2 from './ThinkRingV2.astro';
+import SideRays from '../components/effects/SideRays';
 import content from '../content/index.js';
 const { hero, global } = content;
 const identity = global.identity ?? {};
@@ -7,9 +8,14 @@ const show = { eyebrow: true, introduction: true, tagline: true, cta: true, stat
 ---
 <section id="hero" class="relative w-full h-screen min-h-[800px] flex items-center justify-center overflow-hidden bg-background">
 
-  <ThinkRingV2 fill />
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <SideRays client:load origin="top-right" rayColor1="#FFC46B" rayColor2="#C0C1FF"
+      speed={0.8} intensity={1.55} opacity={0.5} maxDevicePixelRatio={1.5} followMouse={false} />
+  </div>
 
-  <div class="absolute inset-0 bg-gradient-to-b from-background/40 via-background/60 to-background z-[1] pointer-events-none"></div>
+  <ThinkRingV2 fill centerX={0.7} />
+
+  <div class="absolute inset-0 bg-gradient-to-b from-background/40 via-background/75 via-55% to-[color:var(--page-background)] to-[96%] z-[1] pointer-events-none"></div>
 
   <div class="relative z-10 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col justify-center h-full pt-20">
     <div class="max-w-4xl">
@@ -23,7 +29,7 @@ const show = { eyebrow: true, introduction: true, tagline: true, cta: true, stat
       </div>}
 
       <h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-8">
-        <span>{hero.headlinePrefix?.trim()}</span>{' '}<span class="text-primary">{hero.headlineAccent?.trim()}</span>
+        <span class="inline-block">{hero.headlinePrefix?.trim()}</span>{' '}<span class="inline-block text-primary">{hero.headlineAccent?.trim()}</span>
       </h1>
 
       {(show.introduction || show.tagline) && <p class="subheadline font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-12 border-l-2 border-primary/30 pl-6 py-2 bg-surface-container/20 backdrop-blur-sm">
@@ -52,18 +58,6 @@ const show = { eyebrow: true, introduction: true, tagline: true, cta: true, stat
       <div class="w-[1px] h-24 bg-gradient-to-b from-primary/50 to-transparent"></div>
     </div>
 
-    <div class="absolute bottom-12 right-margin-mobile md:right-margin-desktop hidden lg:flex gap-2 opacity-30">
-      <div class="w-16 h-16 border border-outline-variant/30 rounded flex items-center justify-center">
-        <span class="material-symbols-outlined text-primary">terminal</span>
-      </div>
-      <div class="w-16 h-16 border border-outline-variant/30 rounded flex items-center justify-center">
-        <span class="material-symbols-outlined text-secondary">database</span>
-      </div>
-      <div class="w-16 h-16 border border-outline-variant/30 rounded flex items-center justify-center">
-        <span class="material-symbols-outlined text-tertiary">code_blocks</span>
-      </div>
-    </div>
-
   </div>
 </section>
 
@@ -77,9 +71,10 @@ const show = { eyebrow: true, introduction: true, tagline: true, cta: true, stat
   // state (nothing left alive to reveal them), and the CTA's magnetic/
   // shimmer hover effects would still be bound to the first visit's button.
   document.addEventListener('astro:page-load', () => {
+    if (!document.getElementById('hero') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     // Hide elements immediately so they don't flash visible during #main-content fade-in
     gsap.set('#hero .eyebrow',     { opacity: 0, y: 10 });
-    gsap.set('#hero h1',           { opacity: 0, y: 30 });
+    gsap.set('#hero h1 > span',    { opacity: 0, yPercent: 26, clipPath: 'inset(0 -0.1em 100% -0.1em)' });
     gsap.set('#hero .subheadline', { opacity: 0, y: 20 });
     gsap.set('#hero .cta-row',     { opacity: 0, y: 20 });
     gsap.set('#hero .scroll-hint', { opacity: 0        });
@@ -87,7 +82,7 @@ const show = { eyebrow: true, introduction: true, tagline: true, cta: true, stat
     const playEntrance = () => {
       gsap.timeline({ defaults: { ease: 'power3.out' } })
         .to('#hero .eyebrow',     { opacity: 1, y: 0, duration: 0.6 })
-        .to('#hero h1',           { opacity: 1, y: 0, duration: 0.7 }, '-=0.3')
+        .to('#hero h1 > span',    { opacity: 1, yPercent: 0, clipPath: 'inset(-0.18em -0.1em -0.24em -0.1em)', duration: 0.62, stagger: 0.11, clearProps: 'clipPath,transform,opacity' }, '-=0.35')
         .to('#hero .subheadline', { opacity: 1, y: 0, duration: 0.6 }, '-=0.4')
         .to('#hero .cta-row',     { opacity: 1, y: 0, duration: 0.5 }, '-=0.3')
         .to('#hero .scroll-hint', { opacity: 1,        duration: 0.4 }, '-=0.2');

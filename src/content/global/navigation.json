@@ -5,7 +5,7 @@
   "showExperimentsLink": true,
   "experimentsLabel": "Lab",
   "navigation": [
-    { "section": "techStack", "label": "Stack", "visible": true },
+    { "section": "techStack", "label": "How I Build", "visible": true },
     { "section": "projects", "label": "Projects", "visible": true },
     { "section": "career", "label": "Experience", "visible": true },
     { "section": "standards", "label": "Standards", "visible": true }

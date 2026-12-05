@@ -10,14 +10,15 @@ interface Props {
   // fill: absolute inset:0 over a positioned parent - used as Hero's
   // background layer, where Hero itself provides the sized container.
   fill?: boolean;
+  centerX?: number;
 }
-const { fill = false } = Astro.props;
+const { fill = false, centerX = 0.5 } = Astro.props;
 const wrapStyle = fill
   ? 'position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:transparent;pointer-events:none;'
   : 'position:relative;width:100%;height:calc(100vh - 56px);overflow:hidden;background:#03030a;';
 ---
 
-<div id="tr2-wrap" style={wrapStyle}>
+<div id="tr2-wrap" style={wrapStyle} data-center-x={centerX}>
   <canvas id="tr2-canvas" style="display:block;width:100%;height:100%;"></canvas>
 </div>
 
@@ -33,6 +34,7 @@ const wrapStyle = fill
   const canvas = document.getElementById('tr2-canvas') as HTMLCanvasElement;
   if (!wrap || !canvas) throw new Error('TR2: missing mount');
   const ctx = canvas.getContext('2d')!;
+  const centerX = Number(wrap.dataset.centerX ?? 0.5);
 
   /* ── HiDPI ───────────────────────────────────────────────────── */
   function resize() {
@@ -142,7 +144,7 @@ const wrapStyle = fill
   const _ri = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1));
 
   /* ── Mouse state ─────────────────────────────────────────────── */
-  let mouseX = wrap.clientWidth  * 0.5;
+  let mouseX = wrap.clientWidth  * centerX;
   let mouseY = wrap.clientHeight * 0.5;
   window.addEventListener('mousemove', (e: MouseEvent) => {
     const r = wrap.getBoundingClientRect();
@@ -316,7 +318,7 @@ const wrapStyle = fill
   /* ── Render ───────────────────────────────────────────────────── */
   function draw() {
     const W = wrap.clientWidth, H = wrap.clientHeight;
-    const cx = W * .5, cy = H * .5;
+    const cx = W * centerX, cy = H * .5;
     const R  = Math.min(W, H) * .42;
 
     // Mouse metrics

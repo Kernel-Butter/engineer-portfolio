@@ -72,18 +72,19 @@ export const experiments = [
     bg:       'radial-gradient(ellipse at center, rgba(140,140,255,.15), transparent 75%)',
     variants: [
       { key: 'HowIBuild', label: 'How I Build', subtitle: 'Project previews and a tabbed development workflow', status: 'experimental' },
+      { key: 'TechStackHome', label: 'Homepage Code Walkthrough', subtitle: 'The homepage layout config, Astro registry, and built preview', status: 'experimental' },
     ],
   },
   {
     slug:     'exploded-tech-stack',
-    title:    'Exploded Tech Stack',
-    desc:     'Take apart an open-hardware ScaleNode enclosure to explore the interface, services, and data layers.',
+    title:    'My Engineering Stack',
+    desc:     'How I build interfaces, connect systems, and ship features, with project examples and the full toolkit.',
     category: 'TECH STACK',
     icon:     'layers',
     accent:   '#c0c1ff',
     bg:       'radial-gradient(ellipse at center, rgba(140,140,255,.2), transparent 75%)',
     variants: [
-      { key: 'ExplodedTechStack', label: 'Exploded Tech Stack', subtitle: 'Antmicro ScaleNode CAD assembly', status: 'experimental' },
+      { key: 'FullStackToolkit', label: 'My Engineering Stack', subtitle: 'Tools and project examples from interface to production', status: 'experimental' },
     ],
   },
   {

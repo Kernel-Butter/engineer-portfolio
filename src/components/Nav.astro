@@ -19,58 +19,88 @@ const navItems = (header.navigation ?? [])
   }));
 const showHire = visibleSections.has('contact') && header.hireLabel;
 const showLab = import.meta.env.DEV && header.showExperimentsLink;
+const overlaysHero = Astro.url.pathname === '/' && visibleSections.has('hero');
 ---
-<nav id="site-navigation" x-data="{ open: false }"
-     class="sticky top-0 z-50 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(192,193,255,0.05)] bg-surface-dim/60">
-  <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 w-full max-w-container-max mx-auto">
-
-    <a href="/" class="font-headline-md text-headline-md font-bold tracking-tighter text-primary glitch-text"
-       data-text={header.brandLabel}>
-      {header.brandLabel}
-    </a>
-
-    <div class="hidden md:flex items-center gap-3 lg:gap-5">
-      {navItems.map(item => <a href={item.href} class="text-on-surface-variant font-code-snippet text-code-snippet hover:text-secondary transition-colors duration-300">{item.label}</a>)}
-      {showLab && <a href="/experiments" class="font-code-snippet text-code-snippet text-tertiary/70 hover:text-tertiary transition-colors duration-300 border border-tertiary/20 px-2 py-0.5 rounded text-[11px] uppercase tracking-widest">{header.experimentsLabel}</a>}
+<nav id="site-navigation" class="sticky top-0 z-50" aria-label="Main navigation"
+     data-overlay={overlaysHero ? '' : undefined}
+     x-data="{ open: false }" @click.outside="open = false"
+     @keydown.escape="if (open) { open = false; $refs.toggle.focus() }">
+  <div class="nav-surface">
+    <div class="nav-row w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+      <a href="/" class="font-headline-md text-headline-md font-bold tracking-tighter text-primary glitch-text"
+         data-text={header.brandLabel}>{header.brandLabel}</a>
+      <div class="nav-actions">
+        <div class="hidden md:flex items-center gap-4 lg:gap-6">
+          {navItems.map(item => <a href={item.href} class="nav-link">{item.label}</a>)}
+          {showLab && <a href="/experiments" class="nav-link">{header.experimentsLabel}</a>}
+        </div>
+        {showHire && (
+          <a id="nav-hire" href={header.hireHref || '/#contact'} aria-label={header.hireLabel}
+             class="shrink-0 bg-primary text-on-primary font-label-sm text-label-sm px-4 py-2 rounded uppercase hover:bg-secondary transition-colors duration-300 motion-reduce:transition-none"
+             @click="open = false">{header.hireLabel}</a>
+        )}
+        <button class="nav-toggle md:hidden" type="button" aria-label="Toggle navigation menu" aria-controls="mobile-navigation"
+                x-ref="toggle" :aria-expanded="open.toString()" @click="open = !open">
+          <span class="material-symbols-outlined" aria-hidden="true" x-text="open ? 'close' : 'menu'">menu</span>
+        </button>
+      </div>
     </div>
-
-    <div class="flex items-center gap-4">
-      {showHire && <a id="nav-hire" href={header.hireHref || '/#contact'} class="bg-primary text-on-primary font-label-sm text-label-sm px-4 py-2 rounded uppercase hover:bg-secondary transition-colors duration-300">{header.hireLabel}</a>}
-      <button class="md:hidden text-primary" type="button" aria-label="Toggle navigation menu" aria-controls="mobile-navigation" :aria-expanded="open.toString()" @click="open = !open">
-        <span class="material-symbols-outlined" x-text="open ? 'close' : 'menu'">menu</span>
-      </button>
-    </div>
-
   </div>
 
-  <div id="mobile-navigation" x-show="open" x-transition
-       class="md:hidden border-t border-white/10 bg-surface-dim/95 px-margin-mobile py-4 flex flex-col gap-4">
-    {navItems.map(item => <a href={item.href} @click="open=false" class="text-on-surface-variant font-code-snippet text-code-snippet hover:text-secondary transition-colors">{item.label}</a>)}
-    {showLab && <a href="/experiments" @click="open=false" class="text-tertiary/70 font-code-snippet text-code-snippet hover:text-tertiary transition-colors self-start border border-tertiary/20 px-2 py-0.5 rounded text-[11px] uppercase tracking-widest">{header.experimentsLabel}</a>}
+  <div id="mobile-navigation" x-cloak x-show="open" class="nav-mobile md:hidden">
+    {navItems.map(item => <a href={item.href} @click="open = false" class="nav-link">{item.label}</a>)}
+    {showLab && <a href="/experiments" @click="open = false" class="nav-link">{header.experimentsLabel}</a>}
   </div>
 </nav>
+
+<style>
+  #site-navigation { --nav-height: 3.5rem; height: var(--nav-height); pointer-events: none; }
+  #site-navigation[data-overlay] { --nav-height: 4.5rem; margin-block-end: calc(-1 * var(--nav-height)); }
+  .nav-surface {
+    pointer-events: auto;
+    background: rgb(9 9 16 / 92%);
+    border-bottom: 1px solid rgb(197 194 255 / 16%);
+    backdrop-filter: blur(14px);
+    transition: background-color 220ms ease, border-color 220ms ease;
+  }
+  .nav-row { display: flex; align-items: center; justify-content: space-between; gap: .65rem; min-height: 3.5rem; transition: min-height 220ms ease; }
+  [data-overlay]:not([data-compact]) .nav-surface { background: transparent; border-color: transparent; backdrop-filter: none; }
+  [data-overlay]:not([data-compact]) .nav-row { min-height: var(--nav-height); }
+  .nav-actions { display: flex; align-items: center; gap: clamp(.5rem, 2.25vw, 1.65rem); }
+  .nav-link { position: relative; color: theme('colors.on-surface-variant'); font-size: .875rem; padding-block: .45rem; }
+  .nav-link::after { content: ''; position: absolute; inset: auto 0 .18rem; height: 1px; background: theme('colors.primary'); transform: scaleX(0); transform-origin: left; transition: transform 170ms ease; }
+  .nav-link:is(:hover, :focus-visible) { color: theme('colors.on-surface'); }
+  .nav-link:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+  .nav-toggle { color: theme('colors.primary'); width: 2.75rem; height: 2.75rem; line-height: 0; }
+  .nav-mobile { pointer-events: auto; position: absolute; inset-inline: 0; padding: .75rem 1.1rem; background: #11111b; border-bottom: 1px solid rgb(197 194 255 / 16%); }
+  .nav-mobile .nav-link { display: block; width: fit-content; padding-block: .6rem; }
+  [x-cloak] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-row, .nav-surface, .nav-link::after { transition: none; }
+  }
+</style>
 
 <script>
   import { scrambleText } from '../scripts/animations.js';
 
-  const animatedLinks = new WeakSet<HTMLAnchorElement>();
+  const animatedHireLinks = new WeakSet<HTMLElement>();
 
-  // astro:page-load (not top-level) - Nav lives inside #main-content, which
-  // Astro's client-side nav fully replaces on every navigation, but this
-  // module only ever executes once. Without re-binding here, the fresh nav
-  // (a brand-new set of <a> elements) has zero click listeners attached -
-  // clicks just fall through to the browser's native instant hash-jump
-  // instead of Lenis's smooth eased scroll.
   document.addEventListener('astro:page-load', () => {
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      document.querySelectorAll<HTMLAnchorElement>('#site-navigation a:not(.glitch-text)').forEach(link => {
-        if (animatedLinks.has(link)) return;
-        const label = link.textContent?.trim();
-        if (!label) return;
-        link.setAttribute('aria-label', label);
-        scrambleText(link, { pool: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789' });
-        animatedLinks.add(link);
-      });
+    const hireLink = document.getElementById('nav-hire');
+    if (hireLink && !animatedHireLinks.has(hireLink)
+      && matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+      scrambleText(hireLink, { pool: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789' });
+      animatedHireLinks.add(hireLink);
+    }
+
+    const navigation = document.querySelector('#site-navigation[data-overlay]');
+    const hero = document.getElementById('hero');
+    if (navigation && hero && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        navigation.toggleAttribute('data-compact', !entry.isIntersecting);
+      }, { rootMargin: '-72px 0px 0px' });
+      observer.observe(hero);
+      document.addEventListener('astro:before-swap', () => observer.disconnect(), { once: true });
     }
 
     // Nav section links are "/#id" so they work as real navigation from any
